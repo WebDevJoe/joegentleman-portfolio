@@ -1,8 +1,7 @@
 import Image from "next/image";
+import { PvEmailButton } from "./PvEmailButton";
 
 // Figma node 1175:304. Outer stack gap 40; CTA Wrap is gap 32, px-16, py-40.
-const EMAIL = "joegentlemanux@gmail.com";
-
 // Chip glow: a chartreuse radial sitting behind the label at 12%.
 const CHIP_GLOW =
   "radial-gradient(ellipse 84.23px 15.28px at 83.767px 23px, rgba(241,250,56,0.12) 0%, rgba(245,253,102,0.06) 50%, rgba(250,255,147,0) 100%)";
@@ -65,12 +64,7 @@ export function PvCta() {
               />
             </span>
           </span>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="pv-primary pv-stroke pv-stroke-btn relative flex h-[44px] w-[156px] shrink-0 items-center justify-center gap-2 rounded-[10px] px-[10px] py-2 text-[16px] font-medium leading-[24px] text-pv-bg shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_2px_4px_0_rgba(0,0,0,0.1)] transition-[transform,box-shadow,background-image] duration-200 ease-smooth hover:-translate-y-px hover:shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_10px_22px_-8px_rgba(241,250,56,0.45)] active:translate-y-0 active:duration-75"
-          >
-            Get in touch
-          </a>
+          <PvEmailButton />
         </div>
       </div>
 

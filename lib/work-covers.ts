@@ -9,4 +9,5 @@ export const COVERS = {
   fs2: "/media/fs2-hero.webp",
   battlePass: "/media/dog-3.webp",
   worksheets: "/media/ws-dash-overview.webp",
+  reconPass: "/media/rp-hero.webp",
 } as const;

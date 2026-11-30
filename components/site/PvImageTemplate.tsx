@@ -32,6 +32,12 @@ const READY = new Set([
   "/media/ws-dash-approvals.webp",
   "/media/ws-dash-leave.webp",
   "/media/ws-dash-export.webp",
+  "/media/rp-hero.webp",
+  "/media/rp-hud.webp",
+  "/media/rp-missions.webp",
+  "/media/rp-tutorial.webp",
+  "/media/rp-pass-free.webp",
+  "/media/rp-upgrade.webp",
 ]);
 
 /** Whether this image should show as a template rather than itself. */

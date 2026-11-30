@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const SITE_URL = "https://joegentleman.co.uk";
 
-const WORK = ["growth-fund-store", "fs2", "battle-pass", "worksheets"];
+const WORK = ["growth-fund-store", "fs2", "battle-pass", "reconpass", "worksheets"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

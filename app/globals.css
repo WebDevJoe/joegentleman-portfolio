@@ -206,7 +206,12 @@ body {
 .pv-chip-ring::after {
   content: "";
   position: absolute;
-  inset: 0;
+  /* -1px, not 0. Absolute offsets resolve against the padding box, so inset: 0
+     on an element with a 1px border puts the ring a pixel inside the stroke,
+     with a corner radius computed for a box 2px smaller. The light then travels
+     beside the border instead of along it. -1px puts it back on the border box,
+     where the radius matches too. */
+  inset: -1px;
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
@@ -332,96 +337,12 @@ body {
   );
 }
 
-/* Kept for the full screen nav overlay, which is a single screen tall. */
-.pv-glow {
-  background-image: linear-gradient(
-    to bottom,
-    rgba(251, 251, 251, 0.039) 0%,
-    rgba(251, 251, 251, 0.118) 10%,
-    rgba(251, 251, 251, 0.184) 20%,
-    rgba(251, 251, 251, 0.2) 30%,
-    rgba(251, 251, 251, 0.2) 60%,
-    rgba(251, 251, 251, 0.18) 70%,
-    rgba(251, 251, 251, 0.11) 80%,
-    rgba(251, 251, 251, 0.031) 90%,
-    rgba(251, 251, 251, 0) 100%
-  );
-}
-
-/* In Figma the glow is an ellipse with a layer blur. On the phone the frame is
-   narrow enough that its horizontal profile is flat, so a vertical gradient is
-   an exact stand in. At the md column it still reads, given a horizontal
-   falloff tied to the column width, and the same again at lg and xl. */
-@media (min-width: 768px) {
-  .pv-glow {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 352px),
-      #000 calc(50% - 250px),
-      #000 calc(50% + 250px),
-      transparent calc(50% + 352px)
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 352px),
-      #000 calc(50% - 250px),
-      #000 calc(50% + 250px),
-      transparent calc(50% + 352px)
-    );
-  }
-}
-
-@media (min-width: 1024px) {
-  .pv-glow {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 448px),
-      #000 calc(50% - 310px),
-      #000 calc(50% + 310px),
-      transparent calc(50% + 448px)
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 448px),
-      #000 calc(50% - 310px),
-      #000 calc(50% + 310px),
-      transparent calc(50% + 448px)
-    );
-  }
-}
-
-@media (min-width: 1280px) {
-  .pv-glow {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 576px),
-      #000 calc(50% - 400px),
-      #000 calc(50% + 400px),
-      transparent calc(50% + 576px)
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent calc(50% - 576px),
-      #000 calc(50% - 400px),
-      #000 calc(50% + 400px),
-      transparent calc(50% + 576px)
-    );
-  }
-}
-
 /* Selection marquee round the hero word. It reads as selecting an object in a
-   design tool, which is the same language as the hatch and the grid: the four
-   corner handles arrive first, then the box closes around the word.
- 
-   Sequenced: the copy rises first over roughly 660ms, then the handles land,
-   then the box closes slowly around the word, settling near 1.7s.
+   design tool, the same language as the hatch and the grid: the four corner
+   handles arrive first, then the box closes around the word. Sequenced so the
+   copy rises first. One shot on load, never repeating.
 
-   One shot on load, never repeating. The hero already has a field pulsing
-   behind it, and a second loop would compete with it.
- 
-   The box scales on its own axis rather than animating width, so it composites
-   instead of laying out, and the handles are only opacity and scale. */
-/* scaleX only. The centring is Tailwind's -translate-y-1/2, which in v4 is the
+   scaleX only. The centring is Tailwind's -translate-y-1/2, which in v4 is the
    separate `translate` property rather than `transform`; the two compose, so
    repeating the translate here shifted the box a second -50% off the word. */
 @keyframes pv-marquee-x {
@@ -434,9 +355,11 @@ body {
     opacity: 1;
   }
 }
+
+/* Starts at 0.95, not 0. Things that spawn out of nothing read as cheap. */
 @keyframes pv-handle {
   from {
-    transform: scale(0);
+    transform: scale(0.95);
     opacity: 0;
   }
   60% {

@@ -66,19 +66,22 @@ export function PvBand() {
 export function PvGutter({
   axis,
   className = "",
+  style,
   always = false,
 }: {
   axis: "x" | "y";
   className?: string;
+  /** Inline placement, for a grid whose rows are computed at runtime. */
+  style?: React.CSSProperties;
   /** The work grid only lays out from lg, so its gutters stay hidden below it.
       Anything framed at every size, like the gate, passes this. */
   always?: boolean;
 }) {
-  // The stroke lives on the gutter rather than on the cards it separates. On the
-  // cards each line stopped at the edge of a gutter track, so nothing carried
-  // through a crossing and the intersections read as holes. On the gutter the
-  // same line runs the whole length of the grid, and the two meet where the
-  // tracks cross.
+  // The stroke lives on the gutter rather than on the cards it separates. On
+  // the cards each line stopped at the edge of a gutter track, so nothing
+  // carried through a crossing and the intersections read as holes. On the
+  // gutter the same line runs the whole length of the grid, and the two meet
+  // where the tracks cross.
   const shown = always ? "block" : "hidden lg:block";
   const box =
     axis === "y"
@@ -90,6 +93,7 @@ export function PvGutter({
       className={`${box} ${className}`}
       style={{
         backgroundImage: `repeating-linear-gradient(${axis === "y" ? 135 : 45}deg, ${STROKE} 0 1px, transparent 1px ${PERIOD})`,
+        ...style,
       }}
     />
   );

@@ -5,8 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconDownload, IconJ, IconMenu } from "./PvIcons";
-
-const EMAIL = "joegentlemanux@gmail.com";
+import { PvEmailButton } from "./PvEmailButton";
 
 const SOCIALS = [
   { name: "Dribbble", href: "https://dribbble.com/Joegentleman", src: "/media/icon-dribbble.svg" },
@@ -101,13 +100,6 @@ export function PvNav() {
               className={`pointer-events-none absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 ${STROKE} transition-transform duration-300 ease-smooth group-hover:scale-x-100`}
             />
           </a>
-
-          <a
-            href={`mailto:${EMAIL}`}
-            className="pv-primary pv-stroke pv-stroke-btn relative flex h-[44px] w-[156px] items-center justify-center rounded-[10px] px-[10px] py-2 text-[16px] font-medium leading-[24px] text-pv-bg shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_2px_4px_0_rgba(0,0,0,0.1)] transition-[transform,box-shadow,background-image] duration-200 ease-smooth hover:-translate-y-px hover:shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_10px_22px_-8px_rgba(241,250,56,0.45)] active:translate-y-0 active:duration-75"
-          >
-            Get in touch
-          </a>
         </nav>
 
         {/* Three bars morph into an X */}
@@ -148,8 +140,10 @@ export function PvNav() {
               open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
-            {/* the same soft glow the pages carry */}
-            <div aria-hidden className="pv-glow pointer-events-none absolute inset-0" />
+            {/* the same light the pages carry. It used to use pv-glow, a curve
+                that plateaus at 20% white across its middle; over one screen
+                that read as a grey wash rather than a glow. */}
+            <div aria-hidden className="pv-page pointer-events-none absolute inset-0" />
 
             <button
               type="button"
@@ -199,13 +193,7 @@ export function PvNav() {
                   className={`transition-all duration-500 ease-smooth ${slide}`}
                   style={stagger(280)}
                 >
-                  <a
-                    href={`mailto:${EMAIL}`}
-                    onClick={() => setOpen(false)}
-                    className="pv-primary pv-stroke pv-stroke-btn relative flex h-[44px] w-[156px] items-center justify-center rounded-[10px] px-[10px] py-2 text-[16px] font-medium leading-[24px] text-pv-bg shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_2px_4px_0_rgba(0,0,0,0.1)] transition-[transform,box-shadow,background-image] duration-200 ease-smooth hover:-translate-y-px hover:shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_10px_22px_-8px_rgba(241,250,56,0.45)] active:translate-y-0 active:duration-75"
-                  >
-                    Get in touch
-                  </a>
+                  <PvEmailButton onDone={() => setOpen(false)} />
                 </div>
               </nav>
 
