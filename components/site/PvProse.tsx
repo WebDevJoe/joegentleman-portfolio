@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import { MEDIA_DIMS } from "@/lib/media-dims";
+import { PvGutter } from "./PvHatch";
 import { isHeld, PvImageTemplate } from "./PvImageTemplate";
 
 // Section shell shared by the case study body blocks. Figma: py-40, an inner
@@ -66,13 +67,27 @@ export function PvSectionBleed({
   eyebrow,
   heading,
   children,
+  flush = false,
 }: {
   eyebrow: string;
   heading: string;
   children?: ReactNode;
+  /** Drop the bottom padding, for a section that ends on a full bleed image.
+      Otherwise the section's own padding leaves a strip of background between
+      the picture and the band below it, and the divider floats instead of
+      sitting against the image.
+
+      The section's own hairline goes with it. The image already draws one
+      along its bottom edge, so keeping both stacked two strokes above the
+      band and left one below it. */
+  flush?: boolean;
 }) {
   return (
-    <section className="flex w-full flex-col items-start gap-4 border-b border-pv-border py-10 lg:gap-6 lg:py-16">
+    <section
+      className={`flex w-full flex-col items-start gap-4 pt-10 lg:gap-6 lg:pt-16 ${
+        flush ? "pb-0" : "border-b border-pv-border pb-10 lg:pb-16"
+      }`}
+    >
       <div className={`flex shrink-0 flex-col items-start gap-2 ${PV_INSET}`}>
         <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-pv-muted">
           {eyebrow}
@@ -90,11 +105,14 @@ export function PvSectionBleed({
 }
 
 
-/** Figma 1189:34491: hairline separated rows, with no rule above the first
-    one: the heading already opens the list. The rows run the full width
-    of the column. From lg each one splits in two, number and title on the
-    left and the explanation on the right, so the section fills the column
-    without the body running to an unreadable line length. */
+/** Figma 1189:34491: separated rows, with no rule above the first one: the
+    heading already opens the list. The rows run the full width of the column.
+    From lg each one splits in two, number and title on the left and the
+    explanation on the right, so the section fills the column without the body
+    running to an unreadable line length.
+
+    The separator is the hatch band rather than a 1px line, so every rule on
+    the page is the same strip. */
 export function PvSteps({
   steps,
 }: {
@@ -102,10 +120,10 @@ export function PvSteps({
 }) {
   return (
     <div className="flex w-full shrink-0 flex-col items-start pt-2">
-      {steps.map((s) => (
+      {steps.map((s, i) => (
+        <Fragment key={s.n}>
         <div
-          key={s.n}
-          className="grid w-full shrink-0 grid-cols-1 gap-1.5 border-b border-pv-border px-4 py-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-x-16 lg:px-16 lg:py-8"
+          className="grid w-full shrink-0 grid-cols-1 gap-1.5 px-4 py-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-x-16 lg:px-16 lg:py-8"
         >
           <div className="flex flex-col items-start gap-1.5">
             <p className="text-[20px] font-medium leading-[28px] text-pv-fg lg:text-[22px] lg:leading-[30px]">{s.title}</p>
@@ -114,6 +132,8 @@ export function PvSteps({
             {s.body}
           </p>
         </div>
+        {i < steps.length - 1 && <PvGutter axis="x" always />}
+        </Fragment>
       ))}
     </div>
   );

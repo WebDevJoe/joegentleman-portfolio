@@ -39,6 +39,9 @@ type Card = {
   pos?: string;
   /** Which tab it belongs to. */
   group: Group;
+  /** Written up but not published yet: the card shows the cover and the
+      summary, with "Coming soon" where the link would be. */
+  soon?: boolean;
 };
 
 const CARDS: Card[] = [
@@ -88,6 +91,16 @@ const CARDS: Card[] = [
     group: "product",
     title: "Worksheets",
     body: "Time and attendance for a cleaning contractor in Moray. Timesheets a team will actually fill in.",
+  },
+  {
+    node: "51:1087",
+    href: "/work/simmons",
+    image: COVERS.simmons,
+    ratio: "aspect-[1024/729]",
+    group: "product",
+    soon: true,
+    title: "Simmons Wealth",
+    body: "A client dashboard for a wealth manager. Net worth, ISA allowance and the next adviser review, on one screen.",
   },
 ];
 
@@ -149,18 +162,24 @@ function WorkCard({
             {card.body}
           </p>
         </div>
-        <Link
-          href={card.href}
-          className="group/link flex shrink-0 items-center gap-1 transition-opacity duration-200 ease-smooth hover:opacity-80"
-        >
-          <p
-            className="whitespace-nowrap bg-clip-text text-[14px] font-medium leading-[20px] text-transparent"
-            style={{ backgroundImage: ACCENT_GRADIENT }}
-          >
-            View Case Study
+        {card.soon ? (
+          <p className="whitespace-nowrap text-[14px] font-medium leading-[20px] text-pv-muted">
+            Coming soon
           </p>
-          <IconChevronRight className="size-4 transition-transform duration-300 ease-smooth group-hover/link:translate-x-1" />
-        </Link>
+        ) : (
+          <Link
+            href={card.href}
+            className="group/link flex shrink-0 items-center gap-1 transition-opacity duration-200 ease-smooth hover:opacity-80"
+          >
+            <p
+              className="whitespace-nowrap bg-clip-text text-[14px] font-medium leading-[20px] text-transparent"
+              style={{ backgroundImage: ACCENT_GRADIENT }}
+            >
+              View Case Study
+            </p>
+            <IconChevronRight className="size-4 transition-transform duration-300 ease-smooth group-hover/link:translate-x-1" />
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -229,13 +248,13 @@ export function PvWork() {
               <PvGutter key={`v${r}`} axis="y" style={{ gridColumn: 2, gridRow: line }} />,
             );
           } else {
+            // A lone card keeps its column and leaves the other one empty.
+            // Spanning the full width blew a 722px cover up to 1152 and the
+            // text ran the whole page, so the odd card out looked nothing like
+            // the ones above it.
             cells.push(
-              <WorkCard
-                key={row[0].href}
-                card={row[0]}
-                onZoom={setZoom}
-                style={{ gridColumn: "1 / span 3", gridRow: line }}
-              />,
+              <WorkCard key={row[0].href} card={row[0]} onZoom={setZoom} style={{ gridColumn: 1, gridRow: line }} />,
+              <PvGutter key={`v${r}`} axis="y" style={{ gridColumn: 2, gridRow: line }} />,
             );
           }
 

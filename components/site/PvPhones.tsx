@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { MEDIA_DIMS } from "@/lib/media-dims";
+import { PvGutter } from "./PvHatch";
 import type { LightboxImage } from "./PvLightbox";
 
 type Shot = { src: string; alt: string };
@@ -54,7 +55,12 @@ export function PvPhones({
 /** Text beside its phone screens. From lg the screens sit in a dark panel
     the height of the row, on the side given, so consecutive rows can swap
     sides. On a phone the text always comes first and the screens follow.
-    Consecutive rows share a single rule between them. */
+
+    The rules around and between rows are the hatch band, the same strip that
+    runs between sections and between the work cards, rather than a 1px line.
+    Every row carries its own along the top; the last row in a run needs a
+    closing <PvGutter axis="x" /> after it. Below lg the hatch is hidden and
+    the rows are spaced instead, as before. */
 export function PvPhoneRow({
   children,
   shots,
@@ -68,17 +74,19 @@ export function PvPhoneRow({
 }) {
   const left = side === "left";
   return (
-    <div className="grid w-full shrink-0 grid-cols-1 gap-6 pt-12 first:pt-0 lg:grid-cols-2 lg:gap-0 lg:border-b lg:border-pv-border lg:pt-0 lg:first:border-t">
+    <div className="grid w-full shrink-0 grid-cols-1 gap-6 pt-12 first:pt-0 lg:grid-cols-[minmax(0,1fr)_16px_minmax(0,1fr)] lg:grid-rows-[16px_auto] lg:gap-0 lg:pt-0">
+      <PvGutter axis="x" className="lg:col-span-3 lg:row-start-1" />
       <div
-        className={`flex flex-col items-start justify-center gap-3 px-4 lg:gap-5 lg:px-16 lg:py-14 ${
-          left ? "lg:order-2" : ""
+        className={`flex flex-col items-start justify-center gap-3 px-4 lg:row-start-2 lg:gap-5 lg:px-16 lg:py-14 ${
+          left ? "lg:col-start-3" : "lg:col-start-1"
         }`}
       >
         {children}
       </div>
+      <PvGutter axis="y" className="lg:col-start-2 lg:row-start-2" />
       <div
-        className={`flex items-center justify-center border-y border-pv-border bg-[#141414] px-4 py-8 lg:border-y-0 lg:px-10 lg:py-14 ${
-          left ? "lg:order-1 lg:border-r" : "lg:border-l"
+        className={`flex items-center justify-center border-y border-pv-border bg-[#141414] px-4 py-8 lg:row-start-2 lg:border-y-0 lg:px-10 lg:py-14 ${
+          left ? "lg:col-start-1" : "lg:col-start-3"
         }`}
       >
         <PvPhones

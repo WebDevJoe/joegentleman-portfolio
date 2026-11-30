@@ -38,6 +38,7 @@ const READY = new Set([
   "/media/rp-tutorial.webp",
   "/media/rp-pass-free.webp",
   "/media/rp-upgrade.webp",
+  "/media/simmons-cover.webp",
 ]);
 
 /** Whether this image should show as a template rather than itself. */

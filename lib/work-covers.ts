@@ -10,4 +10,5 @@ export const COVERS = {
   battlePass: "/media/dog-3.webp",
   worksheets: "/media/ws-dash-overview.webp",
   reconPass: "/media/rp-hero.webp",
+  simmons: "/media/simmons-cover.webp",
 } as const;
