@@ -77,7 +77,14 @@ export function Nav({ page }: { page: string }) {
 
   const link = (l: (typeof LINKS)[number], className: string) =>
     l.label === "Resume" ? (
-      <a key={l.label} href={l.href} className={className} onClick={() => setOpen(false)}>
+      <a
+        key={l.label}
+        href={l.href}
+        target="_blank"
+        rel="noopener"
+        className={className}
+        onClick={() => setOpen(false)}
+      >
         {l.label}
       </a>
     ) : (
