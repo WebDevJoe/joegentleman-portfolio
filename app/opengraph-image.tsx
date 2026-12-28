@@ -44,7 +44,7 @@ export default function OpengraphImage() {
             <div style={{ color: "#fafafa", fontSize: "34px", fontWeight: 600 }}>
               Joe Gentleman
             </div>
-            <div style={{ color: "#a3a3a3", fontSize: "26px" }}>UX Designer</div>
+            <div style={{ color: "#a3a3a3", fontSize: "26px" }}>Product Designer</div>
           </div>
         </div>
 
@@ -58,11 +58,10 @@ export default function OpengraphImage() {
               letterSpacing: "-0.02em",
             }}
           >
-            Design built to Solve
+            Hey, I’m Joe.
           </div>
           <div style={{ color: "#a3a3a3", fontSize: "30px", lineHeight: 1.4 }}>
-            A UX designer from the north east of Scotland, currently working @ Hunted Cow
-            Studios
+            A product designer based in the north east of Scotland
           </div>
         </div>
 

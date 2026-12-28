@@ -1,261 +1,151 @@
-"use client";
+import { NextProject } from "@/components/folio/NextProject";
+import { Figure, Pair, Shot } from "@/components/folio/Picture";
+import { Divider, Section, Shell } from "@/components/folio/Shell";
+import { Decision, Steps, Story } from "@/components/folio/Text";
+import { Top } from "@/components/folio/Top";
+import { caseMetadata } from "@/lib/projects";
 
-import { useState } from "react";
-import Link from "next/link";
-import { PvShell } from "@/components/site/PvShell";
-import { PvCaseHero } from "@/components/site/PvCaseHero";
-import { PvBand } from "@/components/site/PvHatch";
-import { PvFooter } from "@/components/site/PvFooter";
-import {
-  PvBody,
-  PvFigure,
-  PvP,
-  PvPInset,
-  PvQuote,
-  PvSection,
-  PvSectionBleed,
-  PvSteps,
-} from "@/components/site/PvProse";
-import { PvLightbox, type LightboxImage } from "@/components/site/PvLightbox";
+export const metadata = caseMetadata("growth-fund-store");
 
-const NEXT_HEADING_GRADIENT =
-  "linear-gradient(180.10035450598858deg, rgb(255,255,255) 0.81508%, rgb(153,153,153) 111.98%)";
-
-// Figma node 1189:32260, 393x6724.
-export default function GrowthFundCaseStudy() {
-  const [zoom, setZoom] = useState<LightboxImage>(null);
-
+export default function GrowthFundsPage() {
   return (
-    <PvShell>
-      <PvCaseHero
-        title="Growth Funds shipped across 2 live games"
-        intro="A growth fund is a paid progression track: players upgrade naturally, hit milestones, and claim rewards along the way. I designed one for two live App Store games, Godzilla x Kong: Titan Chasers and Operation New Earth, working inside the store and design system each game already had."
-        role="UI/UX designer"
-        status="Shipped"
+    <Shell page="Growth Funds">
+      <Top
+        title="Growth Funds"
+        lead="A growth fund is a one-off purchase that pays out rewards as a player progresses. I designed one for two live games, each with its own store and design system."
+        facts={["UI/UX designer", "2 live games", "Shipped"]}
+        points={[
+          {
+            title: "A nudge when they’re close",
+            text: "When a player is one step from a reward, the card says so and gives them a target.",
+          },
+          {
+            title: "Every state is clear",
+            text: "Claimed, ready to claim and locked all look different at a glance.",
+          },
+          {
+            title: "The next step on top",
+            text: "The banner shows when the next reward unlocks and takes players to their HQ.",
+          },
+        ]}
+      >
+        <Shot
+          name="gf-cover"
+          alt="An active growth fund in Titan Chasers, with claimed, ready and locked rewards"
+          width="full"
+          priority
+        />
+      </Top>
+      <Divider />
+
+      <Section>
+        <Story
+          eyebrow="The problem"
+          title="One feature, two existing stores"
+          body={[
+            "The growth fund’s rules were already defined. Where it would live in each game wasn’t. Players knew both stores, so a new paid feature had to fit in without looking out of place. Operation New Earth was the harder of the two, because every tab in its shop was already taken.",
+          ]}
+          keyLine="Add the same feature to two games, using the store and design system each one already had."
+        />
+      </Section>
+      <Divider />
+
+      <Steps
+        items={[
+          {
+            title: "Mapped every state",
+            text: "Locked, near unlock, ready to claim, claimed and maxed. Listing them first kept both games consistent.",
+          },
+          {
+            title: "Studied other live games",
+            text: "I looked at how they present growth funds and milestone rewards, then kept the patterns that suited each game.",
+          },
+          {
+            title: "Worked within each design system",
+            text: "I used each game’s existing components, and anything new followed the same rules. The artists made the item art.",
+          },
+          {
+            title: "Reviewed and handed off",
+            text: "My manager signed off each design, then I passed the final screens to the developers to build.",
+          },
+        ]}
       />
+      <Divider />
 
-      <PvBand />
-
-      <PvSectionBleed eyebrow="Overview" heading="Growth Fund Bundles">
-        <div className="flex w-full shrink-0 flex-col items-start gap-4 pt-2">
-          <PvFigure
-            src="/media/gxk-active.webp"
-            caption="The growth fund as it ships in game: claimed, ready to claim and near unlock."
-            onZoom={setZoom}
-          />
-        </div>
-      </PvSectionBleed>
-
-      <PvBand />
-
-      {/* 1189:34378 */}
-      <PvSection eyebrow="The Brief" heading="Two live games, two design systems, one feature to add">
-        <PvBody>
-          <PvP>
-            The growth fund mechanic was defined. What was not defined was how it would live inside
-            each game. Both titles were already shipped, each with its own store, its own
-            components, and its own art direction. The job was fitting a new monetisation feature
-            into interfaces that players already knew, without it looking out of place.
-          </PvP>
-          <PvP>
-            Operation New Earth had a second problem. Its store had no spare room. The loyalty level
-            already took up a full screen of its own, so adding a growth fund meant either more
-            scrolling tabs or a rethink of what earned its space.
-          </PvP>
-          <PvQuote>
-            Same feature, two games, each with its own store and design system to build inside.
-          </PvQuote>
-        </PvBody>
-      </PvSection>
-
-      <PvBand />
-
-      {/* 1189:34485 */}
-      <PvSectionBleed eyebrow="The Process" heading="How I worked">
-        <PvSteps
-          steps={[
-            {
-              n: "01",
-              title: "Mapped the states",
-              body: "Laid out every state the growth fund needed: locked, near unlock, ready to claim, claimed, and maxed. Knowing the states up front kept the design consistent across both games.",
-            },
-            {
-              n: "02",
-              title: "Looked at competitors",
-              body: "Studied how other live games present growth funds and milestone rewards, then kept the patterns that fit each game.",
-            },
-            {
-              n: "03",
-              title: "Designed inside each system",
-              body: "Built the screens using each game's existing design system, then added new components that followed the same rules and principles so nothing looked bolted on. The item art was produced by the artists.",
-            },
-            {
-              n: "04",
-              title: "Approval and Handoff",
-              body: "Reviewed each design with my manager for sign off, then handed the final screens to the developers to build.",
-            },
+      <Section>
+        <Story
+          eyebrow="Design systems"
+          title="Two very different styles"
+          body={[
+            "Operation New Earth is detailed sci-fi, and Titan Chasers is much flatter and cleaner. Going from one to the other is a big jump, so before designing I go back through that game’s design system to get familiar with it again. It helped that I’d built both systems in Figma myself. They used to be in Photoshop, and I recreated everything, so I already knew how the parts fit together.",
           ]}
         />
-      </PvSectionBleed>
+      </Section>
+      <Divider />
 
-      <PvBand />
+      <Section gap="roomy">
+        <Story
+          eyebrow="Operation New Earth"
+          title="Making room in a full shop"
+          body={[
+            "I explored scrolling tabs to fit one more in, but they made the shop feel clunky. One of the existing tabs was the loyalty level, so I moved that out and gave the space to the growth fund. Players buy the fund once, upgrade their HQ as they play, and claim shards at each milestone.",
+          ]}
+        />
+        <Figure caption="The offer first, then the milestone list.">
+          <Shot name="gf-one-fund" alt="The growth fund offer in Operation New Earth beside its list of milestones" />
+        </Figure>
+        <Decision
+          title="Turning the loyalty level into a header"
+          body={[
+            "The loyalty level filled a whole screen and didn’t need to. I turned it into a header that appears on every screen where a purchase counts towards the loyalty bonus. It shows progress to the next bonus, changes when there’s a reward to claim, and opens the full detail when tapped. Players can now see how a purchase adds to their loyalty while they’re deciding what to buy.",
+          ]}
+        >
+          <Figure caption="Progress to the next bonus, above the bundles.">
+            <Shot name="gf-one-header" alt="The shop’s bundles with the loyalty header along the top" />
+          </Figure>
+        </Decision>
+        <Pair>
+          <Figure wide caption="The same header when a reward is ready to claim.">
+            <Shot name="gf-one-reward" alt="The loyalty header showing a reward to claim" width="half" />
+          </Figure>
+          <Figure wide caption="Tapping it opens the full loyalty detail.">
+            <Shot name="gf-one-loyalty" alt="The full loyalty detail, opened from the header" width="half" />
+          </Figure>
+        </Pair>
+      </Section>
+      <Divider />
 
-      {/* 1192:34558 */}
-      <PvSectionBleed
-        eyebrow="Operation New Earth"
-        heading="Making room by turning the loyalty level into a header."
-      >
-        <div className="flex w-full shrink-0 flex-col items-start gap-4 pt-2">
-          <PvPInset>
-            Operation New Earth ran its loyalty level as a full screen. Players earned loyalty XP
-            buying shards and claimed bonus rewards at each milestone. It worked, but it owned an
-            entire screen for something players checked for a few seconds at a time.
-          </PvPInset>
-          <PvPInset>
-            To make space for the growth fund, I moved the loyalty level out of its own screen and
-            into a header that sits on top of the shop. It shows the current level, progress to the
-            next bonus, and a claim state when a reward is ready. Putting it on the pages that feed
-            it means players see their progress exactly where they earn it, with no extra tab and no
-            extra scrolling.
-          </PvPInset>
+      <Section gap="roomy">
+        <Story
+          eyebrow="Godzilla x Kong: Titan Chasers"
+          title="Building it into the IAP store"
+          body={[
+            "There was no existing layout to rework here, so I designed the growth fund from scratch inside the game’s IAP store. I matched its flatter, cleaner style so the new screens look like part of the game.",
+          ]}
+        />
+        <Pair>
+          <Figure wide caption="Before buying: one price, up to 100K crystals.">
+            <Shot name="gf-gxk-offer" alt="The growth fund offer in the Titan Chasers store" width="half" />
+          </Figure>
+          <Figure wide caption="A pop up that helps players find the offer.">
+            <Shot name="gf-gxk-popup" alt="A pop up advertising the growth fund" width="half" />
+          </Figure>
+        </Pair>
+      </Section>
+      <Divider />
 
-          <PvFigure
-            src="/media/one-1.webp"
-            caption="After: progress state, sitting above the bundles."
-            onZoom={setZoom}
-          />
-          <PvFigure
-            src="/media/one-2.webp"
-            caption="After: the same header shifts to a claim state when a reward is ready."
-            onZoom={setZoom}
-          />
-          <PvFigure
-            src="/media/one-3.webp"
-            caption="Tapping the header opens the full loyalty detail."
-            onZoom={setZoom}
-          />
+      <Section>
+        <Story
+          eyebrow="The outcome"
+          title="Live in both games"
+          body={[
+            "Both growth funds shipped and are live on the App Store. Working in two visual styles at once taught me how to extend a design system without breaking its rules, because the principles behind each one were easier to see side by side.",
+          ]}
+        />
+      </Section>
+      <Divider />
 
-          <PvPInset>
-            The growth fund itself follows the same store language. A clear value line, the
-            milestone list, and a single purchase. Players upgrade their HQ, unlock shards at every
-            milestone, and claim as they go.
-          </PvPInset>
-
-          <PvFigure
-            src="/media/one-offer.webp"
-            caption="The growth fund as its own tab in the shop: the offer, then the milestone list."
-            natural
-            onZoom={setZoom}
-          />
-          <PvFigure
-            src="/media/one-info.webp"
-            caption="The question mark opens how it works: the fund explained in two lines."
-            natural
-            onZoom={setZoom}
-          />
-        </div>
-      </PvSectionBleed>
-
-      <PvBand />
-
-      {/* 1192:34649 */}
-      <PvSectionBleed
-        eyebrow="Godzilla x Kong Titan Chasers"
-        heading="A fresh growth fund built to motivate"
-      >
-        <div className="flex w-full shrink-0 flex-col items-start gap-4 pt-2">
-          <PvPInset>
-            Godzilla x Kong was a fresh start. I built the growth fund into the game&apos;s webshop
-            and matched its flatter, cleaner look, so it felt like part of the game right away.
-          </PvPInset>
-
-          <PvFigure
-            src="/media/gxk-base.webp"
-            caption="The game's base view, where players reach the store."
-            onZoom={setZoom}
-          />
-          <PvFigure
-            src="/media/gxk-offer.webp"
-            caption="The growth fund in the webshop before purchase: one price, up to 100K crystals."
-            onZoom={setZoom}
-          />
-
-          <PvPInset>
-            I added a near unlock state to the cards. When a player is one step away from a reward,
-            the card calls it out, so they have a reason to keep going and a clear next target to
-            aim for. I had also designed the webshop entry button earlier in my time on the game, so
-            the growth fund slotted in behind it.
-          </PvPInset>
-
-          <PvFigure
-            src="/media/gxk-active.webp"
-            caption="The webshop growth fund, with the near unlock callout on the next card."
-            onZoom={setZoom}
-          />
-          <PvFigure
-            src="/media/gxk-popup.webp"
-            caption="The growth fund offer pop up to ensure its discoverablity."
-            onZoom={setZoom}
-          />
-        </div>
-      </PvSectionBleed>
-
-      <PvBand />
-
-      {/* 1192:34723 */}
-      <PvSection eyebrow="Outcome" heading="What I learned">
-        <PvBody>
-          <PvP>Both growth funds shipped and are live on the App Store.</PvP>
-          <PvP>
-            This was a fast turnaround across two live games, and the main thing I took from it was
-            how to extend an existing design system without breaking its rules. Working inside two
-            different visual languages at once made the principles behind each one easier to see.
-          </PvP>
-          <PvP>
-            There was no testing in the process. The work leaned on each game&apos;s established
-            patterns and on sign off rather than player data. If I picked up similar work again, I
-            would push for a short validation round on the nudges like near unlock, to confirm they
-            actually move players.
-          </PvP>
-        </PvBody>
-      </PvSection>
-
-      <PvBand />
-
-      {/* 1192:34742 Link */}
-      <section className="flex w-full flex-col items-center border-b border-pv-border px-4 py-10 lg:py-16">
-        <div className="flex shrink-0 flex-col items-center gap-6">
-          <div className="flex shrink-0 flex-col items-center gap-3">
-            <p className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-pv-muted">
-              Next Project
-            </p>
-            <div className="flex shrink-0 flex-col items-center gap-2">
-              <p
-                className="w-full max-w-[323px] bg-clip-text text-center text-[24px] font-medium leading-[32px] text-transparent lg:max-w-[560px] lg:text-[34px] lg:leading-[44px]"
-                style={{ backgroundImage: NEXT_HEADING_GRADIENT }}
-              >
-                Fallen Sword II Landing page
-              </p>
-              <p className="w-full max-w-[297px] text-center text-[14px] font-normal leading-[17.5px] text-[#666] lg:max-w-[520px] lg:text-[16px] lg:leading-[24px]">
-                A pre-launch landing page built in two weeks to drive wishlists and name
-                reservations.
-              </p>
-            </div>
-          </div>
-          <Link
-            href="/work/fs2"
-            className="pv-primary pv-stroke pv-stroke-btn relative flex h-[44px] w-[156px] shrink-0 items-center justify-center gap-2 rounded-[10px] px-[10px] py-2 text-[16px] font-medium leading-[24px] text-pv-bg shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_2px_4px_0_rgba(0,0,0,0.1)] transition-[transform,box-shadow,background-image] duration-200 ease-smooth hover:-translate-y-px hover:shadow-[0_0_0_1px_rgba(13,13,13,0.16),0_10px_22px_-8px_rgba(241,250,56,0.45)] active:translate-y-0 active:duration-75"
-          >
-            View Project
-          </Link>
-        </div>
-      </section>
-
-      <PvBand />
-
-      <PvFooter />
-
-      <PvLightbox image={zoom} onClose={() => setZoom(null)} />
-    </PvShell>
+      <NextProject after="growth-fund-store" />
+    </Shell>
   );
 }

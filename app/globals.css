@@ -424,3 +424,671 @@ body {
     animation: none;
   }
 }
+
+/*
+   Portfolio redesign. Everything below is prefixed fo- and matches the Figma
+   file: a 1232 frame with striped rails, 16px dividers between sections, and
+   pictures framed by hand drawn lines that cross at the corners.
+ */
+@theme {
+  --color-fo-line: #1f1f1f;
+  --color-fo-panel: #1f1f1f;
+  --color-fo-lime: #f1fa38;
+}
+
+.fo-page {
+  background-image: linear-gradient(to bottom, #101010, #171717 50%, #101010);
+}
+
+/* The 45 degree stripe, drawn as a 7px tile so it stays crisp at any size. */
+.fo-stripes {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M-1.75 1.75 1.75-1.75M-1.75 5.25 5.25-1.75M-1.75 8.75 8.75-1.75M1.75 8.75 8.75 1.75M5.25 8.75 8.75 5.25' stroke='%23fff' stroke-opacity='.1' stroke-width='.5'/%3E%3C/svg%3E");
+}
+
+.fo-grad-text {
+  color: transparent;
+  background-image: linear-gradient(to bottom, #ffffff, #999999);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.fo-lime-text {
+  color: transparent;
+  background-image: linear-gradient(to bottom, #f1fa38, #faff93);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* Buttons are two shapes: a grey gradient ring, then the button 1px inside. */
+.fo-ring {
+  position: relative;
+  padding: 2px;
+}
+.fo-ring::before,
+.fo-face::after,
+.fo-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #737373, #262626);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.fo-chip::before {
+  background: linear-gradient(to bottom, #a3a3a3, #3d3d3d);
+}
+.fo-face {
+  position: relative;
+}
+.fo-face::after {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+}
+.fo-face-lime {
+  color: #252525;
+  background-image: linear-gradient(to bottom, #f1fa38, #faff93);
+  box-shadow:
+    0 0 0 1px #f6fd66,
+    0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 0 6px 2px rgba(255, 255, 255, 0.24);
+}
+/* Which J to show, see LogoTile. */
+.fo-j-fitted {
+  display: none;
+}
+@media (resolution: 1dppx) {
+  .fo-j-exact {
+    display: none;
+  }
+  .fo-j-fitted {
+    display: block;
+  }
+}
+.fo-face-grey {
+  color: #fafafa;
+  background-image: linear-gradient(to bottom, #737373, #262626);
+  box-shadow:
+    0 0 0 1px #464646,
+    0 3px 6px rgba(0, 0, 0, 0.2),
+    inset 0 0 6px 2px rgba(255, 255, 255, 0.24);
+}
+.fo-face-dark {
+  color: #fafafa;
+  background-image: linear-gradient(to bottom, #333333, #242424);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+.fo-press {
+  transition:
+    transform 160ms var(--ease-smooth),
+    filter 160ms ease;
+}
+.fo-press:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fo-press:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.fo-bar {
+  background-image: linear-gradient(to bottom, rgba(44, 44, 44, 0.92), rgba(33, 33, 33, 0.92));
+  box-shadow:
+    0 3px 7px -3px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.fo-pill {
+  background-image: linear-gradient(to bottom, rgba(61, 61, 61, 0.6), rgba(43, 43, 43, 0.6));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Picture frame: four drawn lines that run 10px past the corners. */
+.fo-frame {
+  position: relative;
+}
+.fo-frame > i {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.fo-frame > i:nth-of-type(1),
+.fo-frame > i:nth-of-type(2) {
+  left: -10px;
+  right: -10px;
+  height: 2px;
+  background-image: url("/portfolio/line.svg");
+}
+.fo-frame > i:nth-of-type(1) {
+  top: -1px;
+}
+.fo-frame > i:nth-of-type(2) {
+  bottom: -1px;
+}
+.fo-frame > i:nth-of-type(3),
+.fo-frame > i:nth-of-type(4) {
+  top: -10px;
+  bottom: -10px;
+  width: 2px;
+  background-image: url("/portfolio/line-v.svg");
+}
+.fo-frame > i:nth-of-type(3) {
+  left: -1px;
+}
+.fo-frame > i:nth-of-type(4) {
+  right: -1px;
+}
+
+/* Phone screens on a grey panel. The numbers are the Figma sizes, and every
+   screen, gap and corner scales with the panel from there. */
+.fo-phones {
+  --bw: var(--m-bw);
+  --bh: var(--m-bh);
+  --pw: var(--m-pw);
+  --pg: var(--m-pg);
+  --pr: var(--m-pr);
+  --pt: var(--m-pt);
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: var(--bw) / var(--bh);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  background: #1f1f1f;
+}
+.fo-phones > * {
+  flex: none;
+  width: calc(var(--pw) / var(--bw) * 100cqw);
+  height: auto;
+  margin-top: calc(var(--pt) / var(--bw) * 100cqw);
+  border-radius: calc(var(--pr) / var(--bw) * 100cqw);
+}
+.fo-phones > * + * {
+  margin-left: calc(var(--pg) / var(--bw) * 100cqw);
+}
+@media (min-width: 768px) {
+  .fo-phones {
+    --bw: var(--d-bw);
+    --bh: var(--d-bh);
+    --pw: var(--d-pw);
+    --pg: var(--d-pg);
+    --pr: var(--d-pr);
+    --pt: var(--d-pt);
+  }
+}
+
+/* Home: the photo grid. Each column holds its four photos twice and moves by
+   exactly one set, so the loop has no visible join. */
+.fo-life {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
+}
+@keyframes fo-drift {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+.fo-drift {
+  animation: fo-drift 56s linear infinite;
+}
+/* Every other column climbs a touch slower, so they don't move as one block. */
+.fo-drift-slow {
+  animation-duration: 70s;
+}
+
+.fo-marker {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(241, 250, 56, 0),
+    #f1fa38 42%,
+    #f1fa38 58%,
+    rgba(241, 250, 56, 0)
+  );
+}
+
+/* The phone menu grows out of its pill, and closes a little faster. */
+.fo-menu {
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: top center;
+  transition:
+    opacity 140ms var(--ease-smooth),
+    transform 140ms var(--ease-smooth),
+    visibility 0s linear 140ms;
+}
+.fo-menu[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition-duration: 200ms, 200ms, 0s;
+  transition-delay: 0s;
+}
+
+/*
+   Motion. Things arrive once and then stay put: the top of a page on load, and
+   pictures as they are scrolled to. Text inside a case study never moves.
+ */
+@keyframes fo-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+/* Written out in full so the delay on each line isn't reset. */
+.fo-rise {
+  animation-name: fo-rise;
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-smooth);
+  animation-fill-mode: backwards;
+}
+
+/* Hey, I'm Joe. The word hides what is under its line, with room left for the
+   tail of the y and the comma. */
+.fo-word {
+  display: inline-block;
+  clip-path: inset(-0.1em -0.1em -0.02em);
+}
+@keyframes fo-letter {
+  from {
+    color: var(--color-fo-lime);
+    transform: translateY(1.1em);
+  }
+  55% {
+    color: var(--color-fo-lime);
+  }
+}
+.fo-letter {
+  display: inline-block;
+  animation-name: fo-letter;
+  animation-duration: 900ms;
+  animation-timing-function: var(--ease-smooth);
+  animation-fill-mode: backwards;
+}
+
+/* The grid behind the contact section, fainter in the middle where the words
+   are, with squares that keep lighting up and fading. A whole number of squares
+   always fits, across and down, so none is cut off: the count goes up with the
+   width, and each square is an equal share of it, about 40px. */
+.fo-grid-box {
+  container-type: inline-size;
+}
+.fo-grid {
+  --columns: 8;
+  --rows: 11;
+  --tile: calc(100cqw / var(--columns));
+  min-height: calc(var(--tile) * var(--rows));
+}
+@container (min-width: 340px) {
+  .fo-grid {
+    --columns: 9;
+    --rows: 10;
+  }
+}
+@container (min-width: 400px) {
+  .fo-grid {
+    --columns: 10;
+  }
+}
+@container (min-width: 440px) {
+  .fo-grid {
+    --columns: 11;
+  }
+}
+@container (min-width: 480px) {
+  .fo-grid {
+    --columns: 12;
+  }
+}
+@container (min-width: 560px) {
+  .fo-grid {
+    --columns: 14;
+  }
+}
+@container (min-width: 640px) {
+  .fo-grid {
+    --columns: 16;
+  }
+}
+@container (min-width: 720px) {
+  .fo-grid {
+    --columns: 18;
+    --rows: 12;
+  }
+}
+@container (min-width: 800px) {
+  .fo-grid {
+    --columns: 20;
+  }
+}
+@container (min-width: 880px) {
+  .fo-grid {
+    --columns: 22;
+  }
+}
+@container (min-width: 960px) {
+  .fo-grid {
+    --columns: 24;
+  }
+}
+@container (min-width: 1040px) {
+  .fo-grid {
+    --columns: 26;
+  }
+}
+@container (min-width: 1120px) {
+  .fo-grid {
+    --columns: 28;
+  }
+}
+@container (min-width: 1180px) {
+  .fo-grid {
+    --columns: 30;
+  }
+}
+.fo-tiles {
+  -webkit-mask-image: radial-gradient(ellipse 60% 75% at center, rgba(0, 0, 0, 0.15) 30%, #000);
+  mask-image: radial-gradient(ellipse 60% 75% at center, rgba(0, 0, 0, 0.15) 30%, #000);
+}
+.fo-tiles > i {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+}
+@keyframes fo-tile {
+  25% {
+    opacity: 0.13;
+  }
+  55%,
+  100% {
+    opacity: 0;
+  }
+}
+.fo-tile {
+  position: absolute;
+  width: var(--tile);
+  height: var(--tile);
+  opacity: 0;
+  animation: fo-tile 4s ease-in-out infinite;
+}
+
+/* The photo columns glide in the way they are about to drift. */
+@keyframes fo-column {
+  from {
+    opacity: 0;
+    transform: translateY(72px);
+  }
+}
+.fo-column {
+  animation: fo-column 1100ms var(--ease-smooth) backwards;
+}
+
+/* Reveal.tsx adds data-wait to anything still below the screen. */
+[data-reveal],
+.fo-frame > :not(i) {
+  transition:
+    opacity 600ms var(--ease-smooth),
+    transform 600ms var(--ease-smooth);
+}
+[data-reveal][data-wait],
+.fo-frame[data-wait] > :not(i) {
+  opacity: 0;
+  transform: translateY(16px);
+}
+/* The frame's lines draw themselves, one after another round the picture. */
+.fo-frame > i {
+  clip-path: inset(0);
+  transition:
+    clip-path 700ms var(--ease-smooth),
+    filter 200ms ease;
+}
+.fo-frame > i:nth-of-type(4) {
+  transition-delay: 90ms, 0s;
+}
+.fo-frame > i:nth-of-type(2) {
+  transition-delay: 180ms, 0s;
+}
+.fo-frame > i:nth-of-type(3) {
+  transition-delay: 270ms, 0s;
+}
+.fo-frame[data-wait] > i:nth-of-type(1) {
+  clip-path: inset(0 100% 0 0);
+}
+.fo-frame[data-wait] > i:nth-of-type(4) {
+  clip-path: inset(0 0 100% 0);
+}
+.fo-frame[data-wait] > i:nth-of-type(2) {
+  clip-path: inset(0 0 0 100%);
+}
+.fo-frame[data-wait] > i:nth-of-type(3) {
+  clip-path: inset(100% 0 0 0);
+}
+@media (min-width: 768px) {
+  .fo-pair > :nth-child(even) .fo-frame > :not(i),
+  .fo-pair > .fo-frame:nth-child(even) > :not(i) {
+    transition-delay: 80ms;
+  }
+}
+
+/* The journey line draws from the first stage to the last, and each dot lands
+   as the line reaches it. The delays are worked out in Journey.tsx. */
+.fo-line {
+  clip-path: inset(-10px 0);
+  transition: clip-path 1000ms cubic-bezier(0.45, 0, 0.55, 1) 150ms;
+}
+.fo-dot {
+  transition:
+    opacity 200ms var(--ease-smooth),
+    scale 200ms var(--ease-smooth);
+}
+.fo-frame[data-wait] .fo-line {
+  clip-path: inset(-10px 100% -10px 0);
+}
+.fo-frame[data-wait] .fo-dot {
+  opacity: 0;
+  scale: 0.5;
+}
+
+/* The hand drawn arrow, from its tail to its tip. */
+.fo-arrow {
+  clip-path: inset(-4px);
+  transition: clip-path 500ms var(--ease-smooth) 400ms;
+}
+[data-wait] .fo-arrow {
+  clip-path: inset(-4px -4px -4px 100%);
+}
+
+/* Going into the waiting state is instant. Only the arrival is seen. */
+[data-reveal][data-wait],
+[data-wait] .fo-arrow,
+.fo-frame[data-wait] > *,
+.fo-frame[data-wait] .fo-line,
+.fo-frame[data-wait] .fo-dot {
+  transition: none !important;
+}
+
+/* Two labels in one place, such as Get in touch and Email copied. */
+.fo-swap {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.95);
+  filter: blur(2px);
+  transition:
+    opacity 180ms var(--ease-smooth),
+    transform 180ms var(--ease-smooth),
+    filter 180ms var(--ease-smooth);
+}
+.fo-swap[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* New words fading in where old ones were. */
+.fo-appear {
+  transition: opacity 180ms var(--ease-smooth);
+}
+@starting-style {
+  .fo-appear {
+    opacity: 0;
+  }
+}
+
+.fo-social {
+  transition:
+    color 200ms ease,
+    transform 160ms var(--ease-smooth);
+}
+.fo-social:active {
+  transform: scale(0.94);
+}
+
+/* On a touch screen, small buttons can be tapped a little outside their edge. */
+@media (pointer: coarse) {
+  .fo-tap {
+    position: relative;
+  }
+  .fo-tap::after {
+    content: "";
+    position: absolute;
+    inset: min(0px, calc(50% - 22px));
+  }
+}
+
+/* Slideshow dots: 6px each, with 6px between them on a phone and 8 on a computer. */
+.fo-dots {
+  --pitch: 12px;
+}
+@media (min-width: 768px) {
+  .fo-dots {
+    --pitch: 14px;
+  }
+}
+
+/* Project links: the drawn frame brightens, and a press gives slightly. */
+.fo-card {
+  transition: transform 160ms var(--ease-smooth);
+}
+.fo-card:active {
+  transform: scale(0.99);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fo-card:hover > .fo-frame > i {
+    filter: brightness(1.8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.fo-page) {
+    scroll-behavior: smooth;
+  }
+}
+@media print {
+  [data-wait],
+  [data-wait] * {
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+
+/* The light that circles the "Available for projects" chip. It moves along the
+   edge itself, so it keeps one steady speed, and only its 1px of edge shows. */
+.fo-orbit {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+.fo-orbit::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84px;
+  height: 22px;
+  background: radial-gradient(closest-side, #f5fd66 25%, rgba(245, 253, 102, 0));
+  offset-path: inset(0 round 12px);
+  animation: fo-orbit 4s linear infinite;
+}
+@keyframes fo-orbit {
+  to {
+    offset-distance: 100%;
+  }
+}
+
+/* Less motion: the same fades, with nothing travelling. The tiles stay, as they
+   only fade where they are, and so does the 1px light on the chip. */
+@keyframes fo-letter-calm {
+  from {
+    color: var(--color-fo-lime);
+    opacity: 0;
+  }
+  55% {
+    color: var(--color-fo-lime);
+  }
+}
+@keyframes fo-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo-rise,
+  .fo-column {
+    animation-name: fo-fade;
+    animation-duration: 400ms;
+    animation-timing-function: ease;
+  }
+  .fo-letter {
+    animation-name: fo-letter-calm;
+  }
+  .fo-drift {
+    animation: none;
+  }
+  .fo-frame > i,
+  .fo-line,
+  .fo-arrow {
+    clip-path: none !important;
+    transition: none;
+  }
+  [data-reveal][data-wait],
+  .fo-frame[data-wait] > :not(i),
+  .fo-menu,
+  .fo-swap,
+  .fo-press:active,
+  .fo-card:active,
+  .fo-social:active {
+    transform: none;
+  }
+  .fo-swap {
+    filter: none;
+  }
+  .fo-frame[data-wait] .fo-dot {
+    scale: none;
+  }
+  .pv-dot-pulse::before,
+  .pv-chip-ring::after {
+    animation: none;
+  }
+}

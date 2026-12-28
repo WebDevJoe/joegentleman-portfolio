@@ -17,12 +17,12 @@ const geist = Geist({
 const SITE_URL = "https://joegentleman.co.uk";
 
 const DESCRIPTION =
-  "Joe Gentleman is a UX designer from the north east of Scotland, currently working at Hunted Cow Studios. Case studies across game UI, product and web.";
+  "Joe Gentleman is a product designer based in the north east of Scotland, currently at Hunted Cow Studios. Case studies across product, web and game UI.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Joe Gentleman | UX Designer",
+    default: "Joe Gentleman | Product Designer",
     template: "%s | Joe Gentleman",
   },
   description: DESCRIPTION,
@@ -33,14 +33,13 @@ export const metadata: Metadata = {
   keywords: [
     "Joe Gentleman",
     "Joegentleman",
+    "product designer",
     "UX designer",
-    "game UI artist",
-    "game UI designer",
     "UI/UX designer",
     "freelance designer",
-    "UX designer Scotland",
+    "product designer Scotland",
     "north east Scotland",
-    "game UX",
+    "game UI",
     "portfolio",
   ],
   alternates: {
@@ -49,14 +48,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Joe Gentleman",
-    title: "Joe Gentleman | UX Designer",
+    title: "Joe Gentleman | Product Designer",
     description: DESCRIPTION,
     url: SITE_URL,
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joe Gentleman | UX Designer",
+    title: "Joe Gentleman | Product Designer",
     description: DESCRIPTION,
   },
   robots: {
@@ -85,18 +84,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     name: "Joe Gentleman",
     alternateName: "Joegentleman",
     url: SITE_URL,
-    jobTitle: "UX Designer",
+    jobTitle: "Product Designer",
     description:
-      "A UX designer from the north east of Scotland, currently working at Hunted Cow Studios.",
+      "A product designer based in the north east of Scotland, currently at Hunted Cow Studios.",
     worksFor: {
       "@type": "Organization",
       name: "Hunted Cow Studios",
     },
     knowsAbout: [
-      "User Experience Design",
-      "Game UI Art",
+      "Product Design",
       "Game UI",
-      "Game UX",
       "User Experience",
       "User Interface Design",
       "Web Design",
