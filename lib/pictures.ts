@@ -41,7 +41,7 @@ export const PICTURES = {
   "ws-check": [900, 1951],
   "ws-usual": [900, 1951],
   "ws-usual-filled": [900, 1951],
-  "ws-missing": [900, 1951],
+  "ws-review": [900, 1951],
   "ws-sent": [900, 1951],
   "ws-saved-weeks": [900, 1951],
   "ws-saved-week": [900, 1951],
