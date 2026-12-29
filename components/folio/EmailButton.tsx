@@ -44,12 +44,6 @@ const SHAPES = {
     face: "rounded-[8px] fo-face-lime",
     mail: "text-[#0a0a0a]",
   },
-  // Phone hero.
-  hero: {
-    ring: "h-[42px] w-[129px] rounded-[10px] !p-0 before:hidden",
-    face: "rounded-[10px] fo-face-grey",
-    mail: "",
-  },
 } as const;
 
 export function EmailButton({ shape, className = "" }: { shape: keyof typeof SHAPES; className?: string }) {

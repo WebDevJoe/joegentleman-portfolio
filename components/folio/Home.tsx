@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import type { PictureName } from "@/lib/pictures";
-import { EmailButton } from "./EmailButton";
 import { IconDown, IconLock } from "./Icons";
 import { LogoTile } from "./Nav";
 import { BATTLE_SCREENS, ViewLink } from "./NextProject";
@@ -101,13 +100,10 @@ export function Hero() {
             </p>
           </div>
         </div>
-        <div className="fo-rise [animation-delay:520ms] md:hidden">
-          <EmailButton shape="hero" />
-        </div>
-        <div className="fo-rise hidden [animation-delay:520ms] md:block">
+        <div className="fo-rise [animation-delay:520ms]">
           <a
             href="#work"
-            className="group fo-face fo-face-grey fo-press flex h-[34px] items-center gap-3 rounded-[10px] px-3 text-[14px] font-medium leading-none tracking-[-0.02em]"
+            className="group fo-face fo-face-grey fo-press flex h-[42px] items-center gap-3 rounded-[10px] px-3 md:h-[34px] text-[14px] font-medium leading-none tracking-[-0.02em]"
           >
             See my work
             <IconDown className="size-[14px] transition-transform duration-200 ease-smooth group-hover:translate-y-0.5" />
