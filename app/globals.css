@@ -629,8 +629,9 @@ body {
   }
 }
 
-/* Home: the photo grid. Each column holds its four photos twice and moves by
-   exactly one set, so the loop has no visible join. */
+/* Home: the photo grid. Each column holds its photos twice and moves by
+   exactly one set, so the loop has no visible join. The time goes by the number
+   of photos, so a longer column doesn't move any faster. */
 .fo-life {
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
   mask-image: linear-gradient(to bottom, transparent, #000 24%, #000 76%, transparent);
@@ -641,11 +642,11 @@ body {
   }
 }
 .fo-drift {
-  animation: fo-drift 56s linear infinite;
+  animation: fo-drift calc(var(--photos) * 14s) linear infinite;
 }
 /* Every other column climbs a touch slower, so they don't move as one block. */
 .fo-drift-slow {
-  animation-duration: 70s;
+  animation-duration: calc(var(--photos) * 17.5s);
 }
 
 .fo-marker {
