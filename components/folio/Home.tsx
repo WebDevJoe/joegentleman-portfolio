@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { PictureName } from "@/lib/pictures";
 import { IconDown, IconLock } from "./Icons";
 import { LogoTile } from "./Nav";
@@ -10,17 +10,17 @@ import { Section } from "./Shell";
 
 // Four columns, top to bottom, as they sit in the design.
 const LIFE: readonly PictureName[][] = [
-  ["me-car", "me-green-kit", "me-red-jacket", "me-beach-dog"],
-  ["me-stadium", "me-bridge-selfie", "me-dog-hug", "me-fruit"],
-  ["me-white-room", "me-graduation", "me-red-kit", "me-golden-gate"],
-  ["me-team", "me-city-selfie", "me-harbour", "me-two-dogs"],
+  ["me-car", "me-green-kit", "me-temple", "me-red-jacket", "me-brunch", "me-beach-dog"],
+  ["me-stadium", "me-bridge-selfie", "me-dog-hug", "me-london", "me-sf-street", "me-fruit"],
+  ["me-white-room", "me-graduation", "me-blue-house", "me-red-kit", "me-walk", "me-golden-gate"],
+  ["me-team", "me-city-selfie", "me-supercar", "me-harbour", "me-two-dogs"],
 ];
 
 function Life() {
   return (
     <div
       role="img"
-      aria-label="Photos of Joe: playing football, graduating, travelling, and at home with the dogs"
+      aria-label="Photos from Joe’s life: football, graduation, travel, food, cars, and the dogs"
       className="fo-life relative -mx-4 h-[395px] overflow-hidden md:mx-0 md:h-[512px] md:min-w-0 md:flex-1"
     >
       <div className="absolute left-1/2 top-0 flex -translate-x-1/2 gap-2.5 md:gap-3">
@@ -30,7 +30,10 @@ function Life() {
             className={`fo-column ${c % 2 ? "-mt-[18px] md:-mt-6" : "-mt-[81px] md:-mt-[104px]"}`}
             style={{ animationDelay: `${120 + c * 80}ms` }}
           >
-            <div className={`fo-drift flow-root ${c % 2 ? "fo-drift-slow" : ""}`}>
+            <div
+              className={`fo-drift flow-root ${c % 2 ? "fo-drift-slow" : ""}`}
+              style={{ "--photos": col.length } as CSSProperties}
+            >
               {[...col, ...col].map((name, i) => (
                 <Image
                   key={`${name}-${i}`}
