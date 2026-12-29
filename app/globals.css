@@ -642,11 +642,11 @@ body {
   }
 }
 .fo-drift {
-  animation: fo-drift calc(var(--photos) * 14s) linear infinite;
+  animation: fo-drift calc(var(--photos) * 7s) linear infinite;
 }
 /* Every other column climbs a touch slower, so they don't move as one block. */
 .fo-drift-slow {
-  animation-duration: calc(var(--photos) * 17.5s);
+  animation-duration: calc(var(--photos) * 8.75s);
 }
 
 .fo-marker {
