@@ -21,8 +21,9 @@ export function Cta() {
             <br />
             Let’s talk.
           </h2>
-          <p className="text-[16px] leading-6 text-pv-muted">
-            I’m looking for a product design role, and I’m open to freelance too.
+          <p className="text-balance text-[16px] leading-6 text-pv-muted">
+            I’m looking for a product design role, <br className="md:hidden" />
+            and I’m open to freelance too.
             <br />
             I’ll reply within 48 hours.
           </p>

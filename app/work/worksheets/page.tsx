@@ -408,16 +408,16 @@ export default function WorksheetsPage() {
           </Figure>
         </Decision>
         <Decision
-          title="Ask about a missing shift before it’s sent"
+          title="Make a missing day easy to spot"
           body={[
-            "If a shift someone usually works isn’t logged, the app asks about it while they can still fix it. Once the week is sent, they can see who has it and the day they’ll be paid.",
+            "Before a week is sent, every day is listed with its sites and hours, and the days with nothing logged say “No shifts”. Tapping a day goes back to it, so it can be fixed first. Once the week is sent, they can see who has it and the day they’ll be paid.",
           ]}
         >
-          <Figure caption="The question before sending, and what they see after.">
+          <Figure caption="The check before sending, and what they see after.">
             <Phones
               panel="column"
               screens={[
-                { name: "ws-missing", alt: "The app asking whether they worked on Friday" },
+                { name: "ws-review", alt: "The week listed day by day, with no shifts on Saturday or Sunday" },
                 { name: "ws-sent", alt: "The week sent, with who has it and when they’ll be paid" },
               ]}
             />
