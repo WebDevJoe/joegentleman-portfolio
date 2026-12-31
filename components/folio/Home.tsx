@@ -189,7 +189,7 @@ export function Work() {
           action={<ViewLink>View</ViewLink>}
         />
         <Card
-          picture="ws-cover-card"
+          picture="ws-cover-card-2"
           alt="The Worksheets overview dashboard, with hours by day and a payroll countdown"
           title="Worksheets"
           text="A time and attendance tool for staff working across multiple sites."

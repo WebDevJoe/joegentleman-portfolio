@@ -14,7 +14,7 @@ export const BATTLE_SCREENS = [
 
 const COVERS: Record<Exclude<Slug, "battle-pass">, { name: PictureName; alt: string; shape: string }> = {
   squodge: { name: "squodge-cover", alt: "Squodge logos, photos and layouts in one collage", shape: "aspect-[329/200] md:aspect-[760/462]" },
-  worksheets: { name: "ws-cover-card", alt: "The Worksheets overview dashboard", shape: "aspect-[329/200] md:aspect-[760/462]" },
+  worksheets: { name: "ws-cover-card-2", alt: "The Worksheets overview dashboard", shape: "aspect-[329/200] md:aspect-[760/462]" },
   fs2: { name: "fs-cover", alt: "The top of the Fallen Sword II landing page", shape: "aspect-[329/200] md:aspect-[760/462]" },
   "growth-fund-store": { name: "gf-cover", alt: "An active growth fund in the Titan Chasers store", shape: "aspect-video" },
   reconpass: { name: "rp-cover", alt: "The Recon Pass, with its tiers and rewards", shape: "aspect-[329/200] md:aspect-[760/462]" },
